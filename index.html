@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حاسبة المعدل - بسيط واحترافي</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>حاسبة المعدل</h1>
+            <p>احسب معدلك بسهولة ودقة</p>
+        </header>
+
+        <main id="app">
+            <!-- Home Screen -->
+            <div id="home-screen" class="view active">
+                <div class="card-grid">
+                    <button class="card" onclick="showView('bac-view')">
+                        <span class="icon">🎓</span>
+                        <h3>معدل البكالوريا</h3>
+                        <p>النظام الجزائري</p>
+                    </button>
+                    <button class="card" onclick="showView('university-view')">
+                        <span class="icon">🏛️</span>
+                        <h3>معدل الجامعة</h3>
+                        <p>إضافة مواد ومعاملات</p>
+                    </button>
+                    <button class="card" onclick="showView('custom-view')">
+                        <span class="icon">⚙️</span>
+                        <h3>معدل مخصص</h3>
+                        <p>مرونة كاملة</p>
+                    </button>
+                </div>
+            </div>
+
+            <!-- BAC View -->
+            <div id="bac-view" class="view">
+                <button class="back-btn" onclick="showView('home-screen')">← العودة</button>
+                <h2>حساب معدل البكالوريا</h2>
+                <div class="form-group">
+                    <label for="bac-branch">اختر الشعبة:</label>
+                    <select id="bac-branch" onchange="loadBacSubjects()">
+                        <option value="" disabled selected>-- اختر الشعبة --</option>
+                        <option value="science">علوم تجريبية</option>
+                        <option value="math">رياضيات</option>
+                        <option value="tech">تقني رياضي</option>
+                        <option value="management">تسيير واقتصاد</option>
+                        <option value="literature">آداب وفلسفة</option>
+                        <option value="languages">لغات أجنبية</option>
+                    </select>
+                </div>
+                <div id="bac-subjects-container"></div>
+                <div id="bac-result-container" class="result-container hidden">
+                    <h3>المعدل: <span id="bac-result-value">0.00</span></h3>
+                </div>
+                <div class="actions">
+                    <button id="calc-bac-btn" class="btn-primary hidden" onclick="calculateBac()">احسب المعدل</button>
+                    <button id="reset-bac-btn" class="btn-secondary hidden" onclick="resetBac()">إعادة تعيين</button>
+                </div>
+            </div>
+
+            <!-- University View -->
+            <div id="university-view" class="view">
+                <button class="back-btn" onclick="showView('home-screen')">← العودة</button>
+                <h2>حساب معدل الجامعة</h2>
+                <div id="uni-subjects-list">
+                    <!-- Dynamic rows will be added here -->
+                </div>
+                <button class="btn-add" onclick="addUniRow()">+ إضافة مادة</button>
+                <div id="uni-result-container" class="result-container hidden">
+                    <h3>المعدل: <span id="uni-result-value">0.00</span></h3>
+                </div>
+                <div class="actions">
+                    <button class="btn-primary" onclick="calculateUni()">احسب المعدل</button>
+                    <button class="btn-secondary" onclick="resetUni()">إعادة تعيين</button>
+                </div>
+            </div>
+
+            <!-- Custom View -->
+            <div id="custom-view" class="view">
+                <button class="back-btn" onclick="showView('home-screen')">← العودة</button>
+                <h2>حساب معدل مخصص</h2>
+                <div id="custom-subjects-list">
+                    <!-- Dynamic rows will be added here -->
+                </div>
+                <button class="btn-add" onclick="addCustomRow()">+ إضافة مادة</button>
+                <div id="custom-result-container" class="result-container hidden">
+                    <h3>المعدل: <span id="custom-result-value">0.00</span></h3>
+                </div>
+                <div class="actions">
+                    <button class="btn-primary" onclick="calculateCustom()">احسب المعدل</button>
+                    <button class="btn-secondary" onclick="resetCustom()">إعادة تعيين</button>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 جميع الحقوق محفوظة</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
