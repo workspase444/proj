@@ -274,3 +274,210 @@ window.addEventListener('DOMContentLoaded', () => {
     addUniRow();
     addCustomRow();
 });
+
+// --- منطق الأدوات الرياضية ---
+
+/**
+ * دالة مساعدة لحساب القاسم المشترك الأكبر
+ */
+const getGCD = (x, y) => (!y ? x : getGCD(y, x % y));
+
+/**
+ * دالة مساعدة لعرض النتائج
+ */
+function displayMathResult(elementId, message, isError = false) {
+    const el = document.getElementById(elementId);
+    el.textContent = message;
+    el.classList.remove('hidden', 'error');
+    if (isError) el.classList.add('error');
+}
+
+/**
+ * 1. حساب القاسم المشترك الأكبر (GCD) باستخدام خوارزمية إقليدس
+ */
+function calcGCD() {
+    let a = Math.abs(parseInt(document.getElementById('gcd-a').value));
+    let b = Math.abs(parseInt(document.getElementById('gcd-b').value));
+
+    if (isNaN(a) || isNaN(b)) {
+        displayMathResult('gcd-result', "يرجى إدخال أرقام صحيحة", true);
+        return;
+    }
+
+    const result = getGCD(a, b);
+    displayMathResult('gcd-result', `القاسم المشترك الأكبر هو: ${result}`);
+}
+
+/**
+ * 2. حساب المضاعف المشترك الأصغر (LCM)
+ */
+function calcLCM() {
+    let a = Math.abs(parseInt(document.getElementById('lcm-a').value));
+    let b = Math.abs(parseInt(document.getElementById('lcm-b').value));
+
+    if (isNaN(a) || isNaN(b)) {
+        displayMathResult('lcm-result', "يرجى إدخال أرقام صحيحة", true);
+        return;
+    }
+
+    if (a === 0 || b === 0) {
+        displayMathResult('lcm-result', `المضاعف المشترك الأصغر هو: 0`);
+        return;
+    }
+
+    const result = Math.abs(a * b) / getGCD(a, b);
+    displayMathResult('lcm-result', `المضاعف المشترك الأصغر هو: ${result}`);
+}
+
+/**
+ * 3. حل معادلة خطية (ax + b = c)
+ */
+function solveLinear() {
+    const a = parseFloat(document.getElementById('linear-a').value);
+    const b = parseFloat(document.getElementById('linear-b').value);
+    const c = parseFloat(document.getElementById('linear-c').value);
+
+    if (isNaN(a) || isNaN(b) || isNaN(c)) {
+        displayMathResult('linear-result', "يرجى إدخال قيم صالحة لـ a و b و c", true);
+        return;
+    }
+
+    if (a === 0) {
+        if (b === c) {
+            displayMathResult('linear-result', "عدد لا نهائي من الحلول (0=0)", true);
+        } else {
+            displayMathResult('linear-result', "لا يوجد حل (a لا يمكن أن تكون 0)", true);
+        }
+        return;
+    }
+
+    const x = (c - b) / a;
+    displayMathResult('linear-result', `قيمة x هي: ${x}`);
+}
+
+/**
+ * 4. التحقق من العدد الأولي
+ */
+function checkPrime() {
+    const n = parseInt(document.getElementById('prime-n').value);
+
+    if (isNaN(n)) {
+        displayMathResult('prime-result', "يرجى إدخال رقم صحيح", true);
+        return;
+    }
+
+    if (n < 2) {
+        displayMathResult('prime-result', `${n} ليس عدداً أولياً`);
+        return;
+    }
+
+    for (let i = 2; i <= Math.sqrt(n); i++) {
+        if (n % i === 0) {
+            displayMathResult('prime-result', `${n} ليس عدداً أولياً (يقبل القسمة على ${i})`);
+            return;
+        }
+    }
+    displayMathResult('prime-result', `${n} هو عدد أولي ✅`);
+}
+
+/**
+ * 5. تحليل العدد إلى عوامله الأولية
+ */
+function factorize() {
+    let n = parseInt(document.getElementById('factor-n').value);
+    const limit = 1000000;
+
+    if (isNaN(n) || n <= 1) {
+        displayMathResult('factor-result', "يرجى إدخال رقم صحيح أكبر من 1", true);
+        return;
+    }
+
+    if (n > limit) {
+        displayMathResult('factor-result', `عذراً، الحد الأقصى هو ${limit.toLocaleString()}`, true);
+        return;
+    }
+
+    const originalN = n;
+    let factors = [];
+    let d = 2;
+    while (n > 1) {
+        while (n % d === 0) {
+            factors.push(d);
+            n /= d;
+        }
+        d++;
+        if (d * d > n) {
+            if (n > 1) factors.push(n);
+            break;
+        }
+    }
+
+    displayMathResult('factor-result', `${originalN} = ${factors.join(' × ')}`);
+}
+
+/**
+ * 6. تبسيط الكسور
+ */
+function simplifyFraction() {
+    let num = parseInt(document.getElementById('frac-num').value);
+    let den = parseInt(document.getElementById('frac-den').value);
+
+    if (isNaN(num) || isNaN(den)) {
+        displayMathResult('frac-result', "يرجى إدخال البسط والمقام", true);
+        return;
+    }
+
+    if (den === 0) {
+        displayMathResult('frac-result', "المقام لا يمكن أن يكون صفراً", true);
+        return;
+    }
+
+    const common = Math.abs(getGCD(num, den));
+
+    const sNum = num / common;
+    const sDen = den / common;
+
+    if (sDen === 1) {
+        displayMathResult('frac-result', `الكسر المبسط هو: ${sNum}`);
+    } else {
+        displayMathResult('frac-result', `الكسر المبسط هو: ${sNum} / ${sDen}`);
+    }
+}
+
+/**
+ * 7. حل المعادلة التربيعية (ax² + bx + c = 0)
+ */
+function solveQuadratic() {
+    const a = parseFloat(document.getElementById('quad-a').value);
+    const b = parseFloat(document.getElementById('quad-b').value);
+    const c = parseFloat(document.getElementById('quad-c').value);
+
+    if (isNaN(a) || isNaN(b) || isNaN(c)) {
+        displayMathResult('quad-result', "يرجى إدخال قيم صالحة لـ a و b و c", true);
+        return;
+    }
+
+    if (a === 0) {
+        // تتحول لمعادلة خطية bx + c = 0 => x = -c/b
+        if (b !== 0) {
+            const x = -c / b;
+            displayMathResult('quad-result', `بما أن a=0، فهي معادلة خطية وحلها: x = ${x.toFixed(2)}`);
+        } else {
+            displayMathResult('quad-result', "ليست معادلة (a و b يساويان 0)", true);
+        }
+        return;
+    }
+
+    const discriminant = b * b - 4 * a * c;
+
+    if (discriminant > 0) {
+        const x1 = (-b + Math.sqrt(discriminant)) / (2 * a);
+        const x2 = (-b - Math.sqrt(discriminant)) / (2 * a);
+        displayMathResult('quad-result', `يوجد حلان حقيقيان: x1 = ${x1.toFixed(2)} ، x2 = ${x2.toFixed(2)}`);
+    } else if (discriminant === 0) {
+        const x = -b / (2 * a);
+        displayMathResult('quad-result', `يوجد حل حقيقي واحد مكرر: x = ${x.toFixed(2)}`);
+    } else {
+        displayMathResult('quad-result', "لا توجد حلول حقيقية (المميز سالب)", true);
+    }
+}
