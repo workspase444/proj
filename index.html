@@ -32,6 +32,121 @@
                         <h3>معدل مخصص</h3>
                         <p>مرونة كاملة</p>
                     </button>
+                    <button class="card" onclick="showView('math-tools-view')">
+                        <span class="icon">🧮</span>
+                        <h3>الأدوات الرياضية</h3>
+                        <p>مجموعة من الأدوات الحسابية</p>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Math Tools View -->
+            <div id="math-tools-view" class="view">
+                <button class="back-btn" onclick="showView('home-screen')">← العودة</button>
+                <h2 class="section-title">الأدوات الرياضية</h2>
+
+                <div class="math-tools-list">
+                    <!-- 1. GCD -->
+                    <div class="math-card">
+                        <h3>🔢 القاسم المشترك الأكبر (GCD)</h3>
+                        <p class="tool-desc">حساب أكبر عدد يقسم رقمين بدون باقٍ.</p>
+                        <div class="math-inputs">
+                            <input type="number" id="gcd-a" placeholder="الرقم الأول">
+                            <input type="number" id="gcd-b" placeholder="الرقم الثاني">
+                        </div>
+                        <button class="btn-primary" onclick="calcGCD()">حساب</button>
+                        <div id="gcd-result" class="math-result hidden"></div>
+                    </div>
+
+                    <!-- 2. LCM -->
+                    <div class="math-card">
+                        <h3>🔢 المضاعف المشترك الأصغر (LCM)</h3>
+                        <p class="tool-desc">حساب أصغر عدد مضاعف لرقمين معاً.</p>
+                        <div class="math-inputs">
+                            <input type="number" id="lcm-a" placeholder="الرقم الأول">
+                            <input type="number" id="lcm-b" placeholder="الرقم الثاني">
+                        </div>
+                        <button class="btn-primary" onclick="calcLCM()">حساب</button>
+                        <div id="lcm-result" class="math-result hidden"></div>
+                    </div>
+
+                    <!-- 3. Linear Equation -->
+                    <div class="math-card">
+                        <h3>📐 حل معادلة خطية (ax + b = c)</h3>
+                        <p class="tool-desc">إيجاد قيمة المجهول x في المعادلة الخطية.</p>
+                        <div class="math-inputs">
+                            <div class="input-with-label">
+                                <label>a</label>
+                                <input type="number" id="linear-a" placeholder="قيمة a">
+                            </div>
+                            <div class="input-with-label">
+                                <label>b</label>
+                                <input type="number" id="linear-b" placeholder="قيمة b">
+                            </div>
+                            <div class="input-with-label">
+                                <label>c</label>
+                                <input type="number" id="linear-c" placeholder="قيمة c">
+                            </div>
+                        </div>
+                        <button class="btn-primary" onclick="solveLinear()">حساب x</button>
+                        <div id="linear-result" class="math-result hidden"></div>
+                    </div>
+
+                    <!-- 4. Prime Checker -->
+                    <div class="math-card">
+                        <h3>📊 التحقق من عدد أولي</h3>
+                        <p class="tool-desc">التأكد مما إذا كان الرقم يقبل القسمة على نفسه والواحد فقط.</p>
+                        <div class="math-inputs">
+                            <input type="number" id="prime-n" placeholder="أدخل عدداً">
+                        </div>
+                        <button class="btn-primary" onclick="checkPrime()">تحقق</button>
+                        <div id="prime-result" class="math-result hidden"></div>
+                    </div>
+
+                    <!-- 5. Prime Factorization -->
+                    <div class="math-card">
+                        <h3>📊 تحليل عدد إلى عوامله الأولية</h3>
+                        <p class="tool-desc">تفكيك العدد إلى حاصل ضرب أعداد أولية (بحد أقصى مليون).</p>
+                        <div class="math-inputs">
+                            <input type="number" id="factor-n" placeholder="أدخل عدداً">
+                        </div>
+                        <button class="btn-primary" onclick="factorize()">تحليل</button>
+                        <div id="factor-result" class="math-result hidden"></div>
+                    </div>
+
+                    <!-- 6. Simplify Fraction -->
+                    <div class="math-card">
+                        <h3>📏 تبسيط الكسور</h3>
+                        <p class="tool-desc">تحويل الكسر إلى أبسط صورة ممكنة.</p>
+                        <div class="math-inputs">
+                            <input type="number" id="frac-num" placeholder="البسط">
+                            <input type="number" id="frac-den" placeholder="المقام">
+                        </div>
+                        <button class="btn-primary" onclick="simplifyFraction()">تبسيط</button>
+                        <div id="frac-result" class="math-result hidden"></div>
+                    </div>
+
+                    <!-- 7. Quadratic Equation -->
+                    <div class="math-card">
+                        <h3>🧮 حل معادلة من الدرجة الثانية (ax² + bx + c = 0)</h3>
+                        <p class="tool-desc">إيجاد قيم x1 و x2 باستخدام القانون العام.</p>
+                        <div class="math-inputs">
+                            <div class="input-with-label">
+                                <label>a</label>
+                                <input type="number" id="quad-a" placeholder="قيمة a">
+                            </div>
+                            <div class="input-with-label">
+                                <label>b</label>
+                                <input type="number" id="quad-b" placeholder="قيمة b">
+                            </div>
+                            <div class="input-with-label">
+                                <label>c</label>
+                                <input type="number" id="quad-c" placeholder="قيمة c">
+                            </div>
+                        </div>
+                        <button class="btn-primary" onclick="solveQuadratic()">حساب الجذور</button>
+                        <div id="quad-result" class="math-result hidden"></div>
+                    </div>
                 </div>
             </div>
 
