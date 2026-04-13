@@ -229,6 +229,73 @@ select:focus, input:focus {
     font-weight: bold;
 }
 
+/* Conversion System Styles */
+.conversion-container {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+}
+
+.conversion-tool-card {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 2px dashed var(--border-color);
+}
+
+.conversion-tool-card h3 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+.unit-results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.result-item {
+    background: #f8fbfe;
+    border: 1px solid #e1eef9;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.result-item .unit-label {
+    display: block;
+    font-size: 0.85rem;
+    color: #7f8c8d;
+    margin-bottom: 5px;
+}
+
+.result-item .unit-value {
+    display: block;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: var(--primary-dark);
+    word-break: break-all;
+}
+
+.num-system-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.num-system-field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.num-system-field label {
+    min-width: 100px;
+    margin-bottom: 0;
+}
+
 /* Math Tools Styles */
 .section-title {
     text-align: center;
