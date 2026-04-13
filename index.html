@@ -37,6 +37,38 @@
                         <h3>الأدوات الرياضية</h3>
                         <p>مجموعة من الأدوات الحسابية</p>
                     </button>
+                    <button class="card" onclick="showView('conversion-view')">
+                        <span class="icon">🔄</span>
+                        <h3>نظام التحويلات</h3>
+                        <p>تحويل الوحدات المختلفة</p>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Conversion System View -->
+            <div id="conversion-view" class="view">
+                <button class="back-btn" onclick="showView('home-screen')">← العودة</button>
+                <h2 class="section-title">نظام التحويلات</h2>
+
+                <div class="conversion-container">
+                    <div class="form-group">
+                        <label for="conversion-type">اختر نوع التحويل:</label>
+                        <select id="conversion-type" onchange="loadConversionTool()">
+                            <option value="" disabled selected>-- اختر نوع التحويل --</option>
+                            <option value="length">📏 الأطوال (Length)</option>
+                            <option value="mass">⚖️ الكتلة (Mass)</option>
+                            <option value="area">📐 المساحة (Area)</option>
+                            <option value="volume">📦 الحجم (Volume)</option>
+                            <option value="temp">🌡️ درجة الحرارة (Temperature)</option>
+                            <option value="time">⏱️ الوقت (Time)</option>
+                            <option value="angle">📐 الزوايا (Angle)</option>
+                            <option value="numbers">🔢 أنظمة الأعداد (Number Systems)</option>
+                        </select>
+                    </div>
+
+                    <div id="conversion-tool-container">
+                        <!-- Dynamic tool content will be loaded here -->
+                    </div>
                 </div>
             </div>
 

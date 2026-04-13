@@ -481,3 +481,199 @@ function solveQuadratic() {
         displayMathResult('quad-result', "لا توجد حلول حقيقية (المميز سالب)", true);
     }
 }
+
+// --- منطق نظام التحويلات ---
+
+/**
+ * تحميل أداة التحويل بناءً على الاختيار من القائمة
+ */
+function loadConversionTool() {
+    const type = document.getElementById('conversion-type').value;
+    const container = document.getElementById('conversion-tool-container');
+
+    let html = '';
+
+    switch(type) {
+        case 'length':
+            html = renderSimpleConversion('تحويل الأطوال', 'أدخل الطول بالمتر (m)', 'length');
+            break;
+        case 'mass':
+            html = renderSimpleConversion('تحويل الكتلة', 'أدخل الكتلة بالكيلوجرام (kg)', 'mass');
+            break;
+        case 'area':
+            html = renderSimpleConversion('تحويل المساحة', 'أدخل المساحة بالمتر المربع (m²)', 'area');
+            break;
+        case 'volume':
+            html = renderSimpleConversion('تحويل الحجم', 'أدخل الحجم بالمتر المكعب (m³)', 'volume');
+            break;
+        case 'temp':
+            html = renderSimpleConversion('تحويل درجة الحرارة', 'أدخل الدرجة بالسيليزيوس (°C)', 'temp');
+            break;
+        case 'time':
+            html = renderSimpleConversion('تحويل الوقت', 'أدخل الوقت بالثواني (s)', 'time');
+            break;
+        case 'angle':
+            html = renderSimpleConversion('تحويل الزوايا', 'أدخل الزاوية بالدرجات (deg)', 'angle');
+            break;
+        case 'numbers':
+            html = `
+                <div class="conversion-tool-card">
+                    <h3>🔢 تحويل أنظمة الأعداد</h3>
+                    <div class="form-group">
+                        <label>اختر نظام المدخلات:</label>
+                        <select id="num-input-type">
+                            <option value="10">Decimal (عشري)</option>
+                            <option value="2">Binary (ثنائي)</option>
+                            <option value="16">Hexadecimal (ستة عشري)</option>
+                            <option value="8">Octal (ثماني)</option>
+                        </select>
+                    </div>
+                    <div class="math-inputs">
+                        <input type="text" id="num-value" placeholder="أدخل القيمة هنا">
+                    </div>
+                    <button class="btn-primary" onclick="convertUnits('numbers')">Convert</button>
+                    <div id="conversion-results" class="unit-results-grid hidden"></div>
+                </div>
+            `;
+            break;
+    }
+
+    container.innerHTML = html;
+}
+
+/**
+ * دالة مساعدة لإنشاء واجهة التحويل البسيطة
+ */
+function renderSimpleConversion(title, placeholder, type) {
+    return `
+        <div class="conversion-tool-card">
+            <h3>${title}</h3>
+            <div class="math-inputs">
+                <input type="number" id="conv-input" placeholder="${placeholder}">
+            </div>
+            <button class="btn-primary" onclick="convertUnits('${type}')">Convert</button>
+            <div id="conversion-results" class="unit-results-grid hidden"></div>
+        </div>
+    `;
+}
+
+/**
+ * تنفيذ عملية التحويل وعرض النتائج
+ */
+function convertUnits(type) {
+    const resultsContainer = document.getElementById('conversion-results');
+    let results = [];
+
+    if (type === 'numbers') {
+        const val = document.getElementById('num-value').value.trim();
+        const base = parseInt(document.getElementById('num-input-type').value);
+
+        if (val === "") {
+            alert("يرجى إدخال قيمة");
+            return;
+        }
+
+        try {
+            let decimalVal;
+            if (base === 10) {
+                decimalVal = parseInt(val, 10);
+            } else if (base === 2) {
+                if (!/^[01]+$/.test(val)) throw "خطأ";
+                decimalVal = parseInt(val, 2);
+            } else if (base === 16) {
+                if (!/^[0-9A-Fa-f]+$/.test(val)) throw "خطأ";
+                decimalVal = parseInt(val, 16);
+            } else if (base === 8) {
+                if (!/^[0-7]+$/.test(val)) throw "خطأ";
+                decimalVal = parseInt(val, 8);
+            }
+
+            if (isNaN(decimalVal)) throw "خطأ";
+
+            results = [
+                { label: 'Decimal (عشري)', value: decimalVal.toString(10) },
+                { label: 'Binary (ثنائي)', value: decimalVal.toString(2) },
+                { label: 'Hexadecimal (ستة عشري)', value: decimalVal.toString(16).toUpperCase() },
+                { label: 'Octal (ثماني)', value: decimalVal.toString(8) }
+            ];
+        } catch (e) {
+            alert("القيمة المدخلة غير صحيحة للنظام المختار");
+            return;
+        }
+    } else {
+        const inputVal = parseFloat(document.getElementById('conv-input').value);
+        if (isNaN(inputVal)) {
+            alert("يرجى إدخال رقم صحيح");
+            return;
+        }
+
+        switch(type) {
+            case 'length':
+                // Base unit: meters
+                results = [
+                    { label: 'Millimeter (mm)', value: (inputVal * 1000).toFixed(4) },
+                    { label: 'Centimeter (cm)', value: (inputVal * 100).toFixed(4) },
+                    { label: 'Meter (m)', value: inputVal.toFixed(4) },
+                    { label: 'Kilometer (km)', value: (inputVal / 1000).toFixed(6) }
+                ];
+                break;
+            case 'mass':
+                // Base unit: kg
+                results = [
+                    { label: 'Milligram (mg)', value: (inputVal * 1000000).toFixed(2) },
+                    { label: 'Gram (g)', value: (inputVal * 1000).toFixed(2) },
+                    { label: 'Kilogram (kg)', value: inputVal.toFixed(2) },
+                    { label: 'Ton (t)', value: (inputVal / 1000).toFixed(6) }
+                ];
+                break;
+            case 'area':
+                // Base unit: m²
+                results = [
+                    { label: 'cm²', value: (inputVal * 10000).toFixed(2) },
+                    { label: 'm²', value: inputVal.toFixed(2) },
+                    { label: 'km²', value: (inputVal / 1000000).toFixed(8) }
+                ];
+                break;
+            case 'volume':
+                // Base unit: m³
+                results = [
+                    { label: 'cm³', value: (inputVal * 1000000).toFixed(2) },
+                    { label: 'm³', value: inputVal.toFixed(4) },
+                    { label: 'Liter (L)', value: (inputVal * 1000).toFixed(2) }
+                ];
+                break;
+            case 'temp':
+                // Base unit: Celsius
+                results = [
+                    { label: 'Celsius (°C)', value: inputVal.toFixed(2) },
+                    { label: 'Fahrenheit (°F)', value: ((inputVal * 9/5) + 32).toFixed(2) },
+                    { label: 'Kelvin (K)', value: (inputVal + 273.15).toFixed(2) }
+                ];
+                break;
+            case 'time':
+                // Base unit: seconds
+                results = [
+                    { label: 'Seconds (ثواني)', value: inputVal.toFixed(2) },
+                    { label: 'Minutes (دقائق)', value: (inputVal / 60).toFixed(4) },
+                    { label: 'Hours (ساعات)', value: (inputVal / 3600).toFixed(4) }
+                ];
+                break;
+            case 'angle':
+                // Base unit: degrees
+                results = [
+                    { label: 'Degrees (درجة)', value: inputVal.toFixed(4) },
+                    { label: 'Radians (راديان)', value: (inputVal * Math.PI / 180).toFixed(6) }
+                ];
+                break;
+        }
+    }
+
+    // عرض النتائج
+    resultsContainer.innerHTML = results.map(res => `
+        <div class="result-item">
+            <span class="unit-label">${res.label}</span>
+            <span class="unit-value">${res.value}</span>
+        </div>
+    `).join('');
+    resultsContainer.classList.remove('hidden');
+}
